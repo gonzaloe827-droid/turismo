@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,11 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('turismo');
+
+  constructor(private router: Router) {}
+
+  ir(ruta: string) {
+    this.router.navigate([ruta]);
+  }
+
 }

@@ -1,0 +1,46 @@
+<h2>Paquetes</h2>
+
+<input [(ngModel)]="nuevo.nombre_paquete" placeholder="Nombre del paquete" class="form-control mb-2">
+<input [(ngModel)]="nuevo.duracion_dias" placeholder="Duración (días)" class="form-control mb-2">
+<input [(ngModel)]="nuevo.precio_persona" placeholder="Precio por persona" class="form-control mb-2">
+
+<select [(ngModel)]="nuevo.tipo" class="form-control mb-2">
+  <option value="">Seleccionar tipo</option>
+  <option value="Privado">Privado</option>
+  <option value="Compartido">Compartido</option>
+</select>
+
+<button (click)="agregar()" class="btn btn-success w-100">
+  {{ editando ? 'Actualizar Paquete' : 'Guardar Paquete' }}
+</button>
+
+<table class="table table-bordered mt-3">
+  <thead class="table-dark">
+    <tr>
+      <th>Nombre</th>
+      <th>Días</th>
+      <th>Precio</th>
+      <th>Tipo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of paquetes()">
+      <td>{{p.nombre_paquete}}</td>
+      <td>{{p.duracion_dias}}</td>
+      <td>{{p.precio_persona}}</td>
+      <td>{{p.tipo}}</td>
+
+      <td>
+        <button (click)="editar(p)" class="btn btn-warning btn-sm me-2">
+          Editar
+        </button>
+
+        <button (click)="eliminar(p.id)" class="btn btn-danger btn-sm">
+          X
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

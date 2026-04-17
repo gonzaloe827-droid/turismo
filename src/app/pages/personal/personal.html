@@ -1,0 +1,52 @@
+<h2>Personal</h2>
+
+<input [(ngModel)]="nuevo.nombre" placeholder="Nombre" class="form-control mb-2">
+<input [(ngModel)]="nuevo.apellidos" placeholder="Apellidos" class="form-control mb-2">
+<input [(ngModel)]="nuevo.edad" placeholder="Edad" class="form-control mb-2">
+<input [(ngModel)]="nuevo.ci" placeholder="CI" class="form-control mb-2">
+<input [(ngModel)]="nuevo.celular" placeholder="Celular" class="form-control mb-2">
+<select [(ngModel)]="nuevo.rol" class="form-control mb-2">
+  <option value="">Seleccionar rol</option>
+  <option value="Chofer">Chofer</option>
+  <option value="Secretario">Secretario</option>
+  <option value="Guía">Guía</option>
+</select>
+
+<button (click)="agregar()" class="btn btn-success w-100">
+  {{ editando ? 'Actualizar Personal' : 'Guardar Personal' }}
+</button>
+
+<table class="table table-bordered mt-3">
+  <thead class="table-dark">
+    <tr>
+      <th>Nombre</th>
+      <th>Apellidos</th>
+      <th>Edad</th>
+      <th>CI</th>
+      <th>Celular</th>
+      <th>Rol</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of personal()">
+      <td>{{p.nombre}}</td>
+      <td>{{p.apellidos}}</td>
+      <td>{{p.edad}}</td>
+      <td>{{p.ci}}</td>
+      <td>{{p.celular}}</td>
+      <td>{{p.rol}}</td>
+
+      <td>
+        <button (click)="editar(p)" class="btn btn-warning btn-sm me-2">
+          Editar
+        </button>
+
+        <button (click)="eliminar(p.id)" class="btn btn-danger btn-sm">
+          X
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
